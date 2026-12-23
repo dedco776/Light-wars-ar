@@ -4,17 +4,17 @@
 <meta name="theme-color" content="#05070f">
 <title>Light Wars · Vocabmaster</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 html,body{height:100%;background:#05070f;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;background:radial-gradient(900px 700px at 20% 0,#12306b 0,transparent 60%),radial-gradient(800px 700px at 100% 100%,#4a1d8f 0,transparent 60%),#05070f}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px;background:radial-gradient(900px 700px at 20% 0,#12306b 0,transparent 60%),radial-gradient(800px 700px at 100% 100%,#4a1d8f 0,transparent 60%),#05070f;overflow:auto}
 .screen.on{display:flex}
 h1{font-size:40px;letter-spacing:1px;text-align:center;line-height:1.05}
 h1 b{color:#3ee0ff;text-shadow:0 0 24px #3ee0ff}h1 i{font-style:normal;color:#ff4d6d;text-shadow:0 0 24px #ff4d6d}
 .sub{color:#9fb3d9;text-align:center;font-size:15px;max-width:340px}
-input{width:100%;max-width:320px;padding:15px 16px;border-radius:14px;border:2px solid #2b3f6b;background:#0b1327;color:#fff;font-size:18px;text-align:center;outline:none;user-select:text}
+input{width:100%;max-width:320px;padding:14px 16px;border-radius:14px;border:2px solid #2b3f6b;background:#0b1327;color:#fff;font-size:18px;text-align:center;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
 input:focus{border-color:#3ee0ff}
-.btn{width:100%;max-width:320px;padding:16px;border-radius:16px;font-weight:800;font-size:18px;background:linear-gradient(135deg,#1fb6ff,#6a5cff);box-shadow:0 8px 24px rgba(60,120,255,.4)}
+.btn{width:100%;max-width:320px;padding:15px;border-radius:16px;font-weight:800;font-size:18px;background:linear-gradient(135deg,#1fb6ff,#6a5cff);box-shadow:0 8px 24px rgba(60,120,255,.4)}
 .btn.red{background:linear-gradient(135deg,#ff4d6d,#ff8a3d);box-shadow:0 8px 24px rgba(255,80,80,.35)}
 .btn.ghost{background:#111b34;box-shadow:none;border:2px solid #2b3f6b}
 .btn:disabled{opacity:.45}
@@ -23,42 +23,59 @@ input:focus{border-color:#3ee0ff}
 .pl{width:100%;max-width:320px;display:flex;flex-direction:column;gap:8px}
 .pl div{padding:12px 14px;border-radius:12px;background:#0d1a36;border:1px solid #2b3f6b;font-weight:700;display:flex;justify-content:space-between}
 .msg{min-height:20px;color:#ffd23f;font-size:14px;text-align:center;max-width:340px}
-#game{position:fixed;inset:0;background:#000;display:none}
+#game{position:fixed;inset:0;background:#06080f;display:none;overflow:hidden}
 #game.on{display:block}
-#cam,#ov{position:absolute;inset:0;width:100%;height:100%}
-#cam{object-fit:cover;background:#000}
-#hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;gap:10px;align-items:flex-start;background:linear-gradient(#000a,#0000);pointer-events:none}
-.bar{flex:1}.bar small{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:4px;text-shadow:0 1px 4px #000}
-.bar .t{height:14px;border-radius:9px;background:#0008;border:2px solid #fff6;overflow:hidden}
-.bar .f{height:100%;width:100%;transition:width .25s}
-#me .f{background:linear-gradient(90deg,#17e08a,#3ee0ff)}#en .f{background:linear-gradient(90deg,#ff4d6d,#ff8a3d)}
-#timer{min-width:58px;text-align:center;font-weight:900;font-size:22px;text-shadow:0 2px 6px #000;padding-top:2px}
-#fire{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#ff2d55 60%,#a10025);border:5px solid #fff8;font-size:20px;font-weight:900;letter-spacing:1px;box-shadow:0 0 40px #ff2d55aa,inset 0 -8px 16px #0006}
-#fire:active{transform:scale(.93)}#fire.cool{filter:grayscale(.7) brightness(.7)}
-#status{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font-weight:800;font-size:15px;text-shadow:0 2px 8px #000;padding:0 150px 0 14px;pointer-events:none}
-#flash{position:absolute;inset:0;background:#ff1744;opacity:0;pointer-events:none;transition:opacity .45s}
-#flash.on{opacity:.65;transition:none}
-#big{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:44px;font-weight:900;text-shadow:0 0 24px #000,0 0 30px currentColor;pointer-events:none;opacity:0;transform:scale(.6)}
-#big.on{animation:pop 1s ease-out forwards}
-@keyframes pop{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-#end .big{font-size:46px;font-weight:900}
-.hint{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 62px);font-size:12px;color:#fff9;text-shadow:0 1px 3px #000;pointer-events:none}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1020}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hb{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0006;border:3px solid #fffd;color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px}
+.hb:active{background:#fff5}
+#pause{left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px;font-size:18px}
+#timer{position:absolute;left:calc(env(safe-area-inset-left) + 68px);top:calc(env(safe-area-inset-top) + 20px);font-weight:800;font-size:15px;text-shadow:0 1px 4px #000}
+#hpw{position:absolute;left:calc(env(safe-area-inset-left) + 22px);top:90px;bottom:200px;width:12px;max-height:230px}
+#hpw .t{position:absolute;inset:0;border-radius:8px;background:#0007;border:2px solid #fffa;overflow:hidden}
+#hpf{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(#3ee0ff,#17e08a);transition:height .2s}
+#hpn{position:absolute;left:calc(env(safe-area-inset-left) + 12px);top:66px;font-weight:800;font-size:14px;text-shadow:0 1px 4px #000}
+#aim{left:calc(env(safe-area-inset-left) + 26px);bottom:calc(env(safe-area-inset-bottom) + 34px);width:78px;height:78px}
+#aim.on{background:#3ee0ff66;border-color:#3ee0ff}
+#fire{right:calc(env(safe-area-inset-right) + 26px);bottom:calc(env(safe-area-inset-bottom) + 34px);width:92px;height:92px;font-size:17px;background:#ff2d5533;border-color:#ff8aa0}
+#fire:active{background:#ff2d55aa;transform:scale(.94)}
+#rel{right:calc(env(safe-area-inset-right) + 38px);bottom:calc(env(safe-area-inset-bottom) + 142px);width:62px;height:62px;font-size:26px}
+#ammoN{position:absolute;right:calc(env(safe-area-inset-right) + 22px);top:calc(env(safe-area-inset-top) + 12px);font-weight:900;font-size:22px;text-shadow:0 2px 6px #000;text-align:right}
+#ammoN small{font-size:12px;opacity:.8}
+#cells{position:absolute;right:calc(env(safe-area-inset-right) + 26px);top:calc(env(safe-area-inset-top) + 52px);display:flex;flex-direction:column;gap:2px;width:16px}
+#cells i{display:block;height:7px;border-radius:2px;background:#ffffffd0}#cells i.e{background:#ffffff30}
+#top{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);text-align:center;pointer-events:none;max-width:44%}
+#wave{display:inline-block;padding:5px 16px;border-radius:7px;background:#000a;font-weight:900;font-style:italic;letter-spacing:1px;font-size:15px;border-left:4px solid #17e08a}
+#scoreN{font-size:13px;font-weight:700;margin-top:4px;text-shadow:0 1px 4px #000}
+#enbar{display:none;margin-top:6px;height:10px;border-radius:6px;background:#0008;border:2px solid #fff6;overflow:hidden;min-width:150px}
+#enbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ff8a3d);transition:width .25s}
+#status{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);text-align:center;font-weight:800;font-size:14px;text-shadow:0 2px 8px #000;padding:0 130px;pointer-events:none}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,#ff174400 30%,#ff1744cc 100%);opacity:0;pointer-events:none;transition:opacity .5s}
+#flash.on{opacity:1;transition:none}
+#big{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:42px;font-weight:900;text-shadow:0 0 24px #000,0 0 30px currentColor;pointer-events:none;opacity:0}
+#big.on{animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}15%{opacity:1;transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+#loadbox{position:absolute;left:0;right:0;top:46%;text-align:center;font-weight:800;text-shadow:0 2px 8px #000;display:none;padding:0 20px}
+#loadbox button{margin-top:10px;padding:10px 20px;border-radius:12px;background:#ff4d6d;font-weight:800}
+.sm{font-size:13px;color:#9fb3d9;max-width:330px;text-align:center;line-height:1.35}
 </style></head><body>
 
 <div class="screen on" id="lobby">
  <h1><b>LIGHT</b><br><i>WARS</i></h1>
- <p class="sub">Kamera bilan o'ynaladigan lazer jang. Telefonni do'stingizga qarating va otishni bosing. AI uni ko'rsa, uning telefoni zarbani sezadi.</p>
+ <p class="sub">Telefon kamerasi + 3D qurol. Telefonni aylantirib atrofga qarang, dushmanni nishonga oling va otishni bosing.</p>
  <input id="nm" maxlength="14" placeholder="Ismingiz" autocomplete="off">
- <button class="btn red" id="bCreate">⚔️ Xona ochish</button>
- <div class="row"><input id="cd" maxlength="4" placeholder="KOD" autocomplete="off" style="text-transform:uppercase"><button class="btn" id="bJoin" style="max-width:130px">Kirish</button></div>
- <button class="btn ghost" id="bPractice">🎯 Mashq (yolg'iz)</button>
+ <button class="btn red" id="bDrone">🤖 Dronlar bilan jang (yolg'iz)</button>
+ <button class="btn" id="bCreate">⚔️ Do'st bilan: xona ochish</button>
+ <div class="row"><input id="cd" maxlength="4" placeholder="KOD" autocomplete="off" style="text-transform:uppercase"><button class="btn ghost" id="bJoin" style="max-width:130px">Kirish</button></div>
  <div class="msg" id="lmsg"></div>
+ <p class="sm">Telefonni gorizontal (yotiq) ushlang. Dronlar xonangizdagi bo'sh joylarda uchadi.</p>
 </div>
 
 <div class="screen" id="wait">
- <p class="sub">Xona kodi — do'stingizga ayting:</p>
+ <p class="sub">Xona kodi. Do'stingizga ayting:</p>
  <div class="code" id="wcode">----</div>
  <div class="pl" id="plist"></div>
+ <div class="msg" id="aimsg"></div>
  <button class="btn red" id="bStart" disabled>🚀 O'yinni boshlash</button>
  <button class="btn ghost" id="bLeave">Chiqish</button>
  <div class="msg" id="wmsg"></div>
@@ -66,187 +83,336 @@ input:focus{border-color:#3ee0ff}
 
 <div id="game">
  <video id="cam" playsinline muted autoplay></video>
- <canvas id="ov"></canvas>
- <div id="hud">
-  <div class="bar" id="me"><small><span id="mName">Siz</span><span id="mHp">100</span></small><div class="t"><div class="f"></div></div></div>
-  <div id="timer">2:00</div>
-  <div class="bar" id="en"><small><span id="eName">Dushman</span><span id="eHp">100</span></small><div class="t"><div class="f"></div></div></div>
- </div>
- <div class="hint" id="hint"></div>
- <div id="status">Kamerani ochyapman...</div>
- <button id="fire">OTISH</button>
- <div id="flash"></div><div id="big"></div>
+ <canvas id="cv"></canvas>
+ <button class="hb" id="pause">❚❚</button><div id="timer"></div>
+ <div id="hpn">100</div><div id="hpw"><div class="t"><div id="hpf"></div></div></div>
+ <div id="top"><div id="wave">WAVE 1</div><div id="scoreN"></div><div id="enbar"><i></i></div></div>
+ <div id="ammoN">17 <small>/ 51</small></div><div id="cells"></div>
+ <button class="hb" id="aim">AIM</button><button class="hb" id="fire">FIRE</button><button class="hb" id="rel">↻</button>
+ <div id="status"></div><div id="flash"></div><div id="big"></div>
+ <div id="loadbox"><div id="loadtxt"></div><button id="loadretry" style="display:none">Qayta urinish</button></div>
 </div>
 
 <div class="screen" id="end">
- <div class="big" id="eT">G'alaba!</div>
+ <div id="eT" style="font-size:44px;font-weight:900">Tugadi</div>
  <p class="sub" id="eS"></p>
  <button class="btn red" id="bAgain">Bosh menyu</button>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script>
 const SUPABASE_URL="https://rmcewweppablchrtctkw.supabase.co";
 const SUPABASE_KEY="sb_publishable_AK9tPpB7kLB8AV9Y1sVANQ_63M8Iu4n";
-const DMG=20, MATCH_SEC=120, COOLDOWN=800, MAXHP=100;
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id), D=Math.PI/180;
+const MAG=17, DMG=20, MATCH_SEC=120, COOLDOWN=260, MAXHP=100;
 const myId=(()=>{try{let v=sessionStorage.getItem('lw_id');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('lw_id',v)}return v}catch(_){return Math.random().toString(36).slice(2,10)}})();
-let sb=null,ch=null,code=null,isHost=false,practice=false,myName='',players={};
-let model=null,modelP=null,stream=null,running=false,endAt=0,hp=MAXHP,enHp=MAXHP,enName='Dushman',lastFire=0,hits=0,shots=0,lock=null,scanBusy=false,timerI=null,scanI=null;
 
+// ================= 3D MOTOR (canvas, kutubxonasiz) =================
+const rotZ=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,-s,0],[s,c,0],[0,0,1]]};
+const rotX=a=>{const c=Math.cos(a),s=Math.sin(a);return[[1,0,0],[0,c,-s],[0,s,c]]};
+const rotY=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,0,s],[0,1,0],[-s,0,c]]};
+const mm=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+const mv=(M,v)=>[M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2]];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(a[0],a[1],a[2]),nrm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const sc=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+// shakllar: har bir "face" = {v:[3-4 nuqta], c:[r,g,b], o:qism markazi, e:yorqin}
+function boxF(F,cx,cy,cz,sx,sy,sz,col,o={}){
+ const R=mm(rotZ(o.rz||0),mm(rotX(o.rx||0),rotY(o.ry||0)));const h=[sx/2,sy/2,sz/2];
+ const P=[];for(let i=0;i<8;i++){P.push(add(mv(R,[(i&1?1:-1)*h[0],(i&2?1:-1)*h[1],(i&4?1:-1)*h[2]]),[cx,cy,cz]))}
+ const q=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+ q.forEach(f=>F.push({v:f.map(i=>P[i]),c:col,o:[cx,cy,cz],e:o.e}))}
+function cylF(F,cx,cy,cz,r,hh,col,seg,o={}){
+ const R=mm(rotZ(o.rz||0),mm(rotX(o.rx||0),rotY(o.ry||0)));const A=[],B=[];
+ for(let i=0;i<seg;i++){const a=i/seg*6.2832,x=Math.cos(a)*r,y=Math.sin(a)*r;A.push(add(mv(R,[x,y,-hh/2]),[cx,cy,cz]));B.push(add(mv(R,[x,y,hh/2]),[cx,cy,cz]))}
+ for(let i=0;i<seg;i++){const j=(i+1)%seg;F.push({v:[A[i],A[j],B[j],B[i]],c:col,o:[cx,cy,cz],e:o.e})}
+ F.push({v:A.slice(),c:col,o:[cx,cy,cz],e:o.e});F.push({v:B.slice(),c:col,o:[cx,cy,cz],e:o.e})}
+function sphF(F,cx,cy,cz,r,col,o={}){
+ const la=o.la||4,lo=o.lo||8,P=(i,j)=>{const t=i/la*Math.PI,p=j/lo*6.2832;return[cx+r*Math.sin(t)*Math.cos(p),cy+r*Math.sin(t)*Math.sin(p),cz+r*Math.cos(t)]};
+ for(let i=0;i<la;i++)for(let j=0;j<lo;j++)F.push({v:[P(i,j),P(i,j+1),P(i+1,j+1),P(i+1,j)],c:col,o:[cx,cy,cz],e:o.e})}
+
+let W=0,H=0,DPR=1,F0=700,zoom=1;
+const cv=$('cv'),g=cv.getContext('2d');
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;F0=Math.max(W,H)/(2*Math.tan(35*D))}
+addEventListener('resize',resize);
+const LW=nrm([.35,.25,.9]), LC=nrm([-.35,.7,-.6]);
+const hex=(c,k)=>`rgb(${Math.min(255,c[0]*k|0)},${Math.min(255,c[1]*k|0)},${Math.min(255,c[2]*k|0)})`;
+// kamera yo'nalishi
+const CAM={r:[1,0,0],u:[0,0,1],f:[0,1,0]};let gyro=false,ev={a:0,b:0,g:0},a0=null,yawOff=0,dYaw=0,dPit=0,prevF=[0,1,0],angVel=[0,0];
+function screenAngle(){return((screen.orientation&&screen.orientation.angle)!=null?screen.orientation.angle:(window.orientation||0))*D}
+function updateCam(){
+ if(gyro&&a0!==null){
+  const a=(ev.a-a0+yawOff)*D,b=ev.b*D,gg=ev.g*D,o=screenAngle();
+  const R=mm(rotZ(a),mm(rotX(b),rotY(gg)));
+  const X=mv(R,[1,0,0]),Y=mv(R,[0,1,0]),Z=mv(R,[0,0,1]),c=Math.cos(o),s=Math.sin(o);
+  CAM.r=add(sc(X,c),sc(Y,-s));CAM.u=add(sc(X,s),sc(Y,c));CAM.f=sc(Z,-1);
+ }else{
+  const y=dYaw,p=Math.max(-1.2,Math.min(1.2,dPit));
+  CAM.f=[Math.sin(y)*Math.cos(p),Math.cos(y)*Math.cos(p),Math.sin(p)];CAM.r=[Math.cos(y),-Math.sin(y),0];CAM.u=cross(CAM.r,CAM.f);
+ }
+ const f=CAM.f;angVel=[Math.atan2(f[0],f[1])-Math.atan2(prevF[0],prevF[1]),Math.asin(f[2])-Math.asin(prevF[2])];
+ if(angVel[0]>3)angVel[0]-=6.283;if(angVel[0]<-3)angVel[0]+=6.283;prevF=f.slice()}
+const toCam=p=>[dot(p,CAM.r),dot(p,CAM.u),dot(p,CAM.f)];
+const fromCam=v=>add(add(sc(CAM.r,v[0]),sc(CAM.u,v[1])),sc(CAM.f,v[2]));
+const FZ=()=>F0*zoom;
+const pj=v=>[W/2+FZ()*v[0]/v[2],H/2-FZ()*v[1]/v[2]];
+// yuzlarni chizish ro'yxatiga qo'shish. xf: dunyo -> kamera
+const DRAW=[];
+function emit(faces,L,xf,fz){
+ for(const f of faces){
+  const w=f.v;if(w.length<3)continue;
+  let n=nrm(cross(sub(w[1],w[0]),sub(w[2],w[0])));
+  let cx=0,cy=0,cz=0;for(const p of w){cx+=p[0];cy+=p[1];cz+=p[2]}cx/=w.length;cy/=w.length;cz/=w.length;
+  const fc=[cx,cy,cz];if(dot(n,sub(fc,f.o))<0)n=sc(n,-1);
+  const cc=xf(fc);if(cc[2]<.15)continue;
+  const vc=xf([0,0,0]);// ko'rish nuqtasi (kamera) = koordinata boshi kamera fazosida
+  if(dot(n,sub(fc,xf===XW?[0,0,0]:[0,0,0]))>=0&&xf===XG)continue;
+  if(xf===XW&&dot(n,fc)>=0)continue;
+  let ok=true;const pts=[];for(const p of w){const q=xf(p);if(q[2]<.12){ok=false;break}pts.push([W/2+fz*q[0]/q[2],H/2-fz*q[1]/q[2]])}
+  if(!ok)continue;
+  const sh=f.e?1.15:.38+.75*Math.max(0,dot(n,L));
+  DRAW.push({p:pts,z:cc[2],c:hex(f.c,sh),e:f.e})}}
+const XW=p=>toCam(p),XG=p=>p; // dunyo, qurol (kamera fazosi)
+function flush(){DRAW.sort((a,b)=>b.z-a.z);for(const d of DRAW){g.beginPath();g.moveTo(d.p[0][0],d.p[0][1]);for(let i=1;i<d.p.length;i++)g.lineTo(d.p[i][0],d.p[i][1]);g.closePath();g.fillStyle=d.c;g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=.7;g.stroke()}DRAW.length=0}
+
+// ================= MODELLAR =================
+function droneFaces(t,spin,hit){
+ const F=[],body=hit?[255,120,120]:[58,64,78],dark=[28,31,40],yel=[255,214,60];
+ boxF(F,0,0,0,.42,.5,.14,body);boxF(F,0,0,.09,.3,.34,.08,dark);sphF(F,0,.0,.14,.13,[90,100,120],{la:3,lo:7});
+ boxF(F,0,.26,.0,.1,.06,.1,dark);sphF(F,0,.31,.0,.055,yel,{la:3,lo:6,e:1});
+ for(let i=0;i<4;i++){const sx=i&1?1:-1,sy=i&2?1:-1,ax=sx*.42,ay=sy*.32;
+  boxF(F,ax/2,ay/2,0,.5,.05,.04,dark,{rz:Math.atan2(ay,ax)});
+  cylF(F,ax,ay,.05,.07,.06,[42,46,58],8);
+  const a=spin+i*1.3;boxF(F,ax,ay,.095,.46,.03,.008,[200,205,215],{rz:a});boxF(F,ax,ay,.095,.46,.03,.008,[200,205,215],{rz:a+1.5708});
+  sphF(F,ax,ay,.035,.025,[255,60,60],{la:2,lo:5,e:1})}
+ return F}
+const gunF=(()=>{
+ const F=[],B=[26,28,34],S=[40,44,54],GL=[34,36,42],OR=[255,150,40];
+ boxF(F,0,.015,.17,.036,.052,.3,S);              // slide
+ boxF(F,0,.046,.17,.012,.012,.3,B);              // slide ustki yo'l
+ boxF(F,0,-.012,.13,.034,.03,.24,B);             // rama
+ boxF(F,0,.015,.325,.02,.02,.04,[15,16,20]);     // lagan uchi
+ boxF(F,0,.056,.31,.01,.016,.01,OR);             // old nishon
+ boxF(F,0,.056,.035,.026,.014,.012,OR);          // orqa nishon
+ boxF(F,0,-.045,.075,.03,.03,.1,B);              // tetik himoyasi
+ boxF(F,0,-.078,.012,.04,.13,.06,GL,{rx:-.22});  // dasta
+ boxF(F,0,-.14,-.01,.044,.12,.07,GL,{rx:-.22});  // qo'l (qo'lqop)
+ boxF(F,-.03,-.07,.07,.026,.026,.07,GL);boxF(F,.0,-.075,.085,.044,.022,.05,GL);// barmoqlar
+ boxF(F,.03,-.04,.02,.028,.05,.07,GL,{rz:.2});   // bosh barmoq
+ boxF(F,.06,-.26,-.16,.085,.09,.42,[38,40,48],{rx:-.5,rz:-.12}); // yenggina
+ boxF(F,.08,-.34,-.34,.09,.1,.3,[48,50,60],{rx:-.5,rz:-.12});
+ boxF(F,0,-.07,.12,.01,.03,.05,[20,20,24]);
+ return F})();
+// qurolni siljitish/aylantirish (kamera fazosida)
+function gunXf(ox,oy,oz,pitch,yaw){const R=mm(rotY(yaw),rotX(pitch));return F=>F.map(f=>({v:f.v.map(p=>{const q=mv(R,p);return[q[0]+ox,q[1]+oy,q[2]+oz]}),c:f.c,o:(()=>{const q=mv(R,f.o);return[q[0]+ox,q[1]+oy,q[2]+oz]})(),e:f.e}))}
+
+// ================= O'YIN HOLATI =================
+let mode=null,running=false,paused=false,hp=MAXHP,ammo=MAG,reserve=MAG*3,reloading=false,lastFire=0,aiming=false,score=0,wave=0,waveBanner=0,drones=[],shots_=[],parts=[],tracers=[],flashMuz=0,recoil=0,reloadT=0,spin=0,lastT=0,rafId=0,matchEnd=0,startAt=0,hits=0,shotsN=0;
+let sb=null,ch=null,code=null,isHost=false,players={},myName='',enName='Dushman',enHp=MAXHP,model=null,modelP=null,stream=null,scanBusy=false,lock=null,lockBox=null,peopleBoxes=[],scanI=null;
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('game').classList.remove('on');if(id==='game')$('game').classList.add('on');else $(id).classList.add('on')}
-function loadModel(){
- if(modelP)return modelP;
- modelP=(async()=>{
-  if(!window.cocoSsd)throw new Error('AI kutubxonasi yuklanmadi (internetni tekshiring)');
-  await tf.ready();
-  model=await cocoSsd.load({base:'lite_mobilenet_v2'});
-  return model})();
- modelP.catch(()=>{modelP=null});
- return modelP}
-
-// ---------- audio / feedback ----------
-let AC=null;
-function beep(f0,f1,dur,type='sawtooth',vol=.25){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,AC.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),AC.currentTime+dur);g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+dur)}catch(_){}}
-const sndFire=()=>beep(1400,200,.22,'sawtooth',.18);
-const sndHit=()=>{beep(220,60,.5,'square',.3)};
-const sndGood=()=>{beep(600,1200,.18,'triangle',.3);setTimeout(()=>beep(900,1500,.15,'triangle',.3),120)};
-const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
+const status=t=>$('status').textContent=t;
 function big(t,color){const b=$('big');b.textContent=t;b.style.color=color||'#fff';b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
-function status(t){$('status').textContent=t}
+let AC=null;function beep(f0,f1,dur,type='sawtooth',vol=.2){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,AC.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),AC.currentTime+dur);gn.gain.setValueAtTime(vol,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+dur)}catch(_){}}
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
+function buildCells(){const c=$('cells');c.innerHTML='';for(let i=0;i<MAG;i++)c.appendChild(document.createElement('i'))}
+function drawAmmo(){$('ammoN').innerHTML=ammo+' <small>/ '+reserve+'</small>';[...$('cells').children].forEach((e,i)=>e.className=(MAG-1-i)<ammo?'':'e')}
+function drawHp(){const p=Math.max(0,hp);$('hpn').textContent=p;$('hpf').style.height=p/MAXHP*100+'%'}
 
-// ---------- lobby ----------
-function name(){myName=($('nm').value.trim()||'O‘yinchi').slice(0,14);try{localStorage.setItem('lw_name',myName)}catch(_){}return myName}
+// ================= GYRO / KAMERA =================
+function onOri(e){if(e.alpha==null&&e.beta==null)return;gyro=true;ev.a=e.alpha||0;ev.b=e.beta||0;ev.g=e.gamma||0;if(a0===null)a0=ev.a}
+async function askGyro(){
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}}catch(_){}
+ addEventListener('deviceorientation',onOri)}
+async function openCam(){
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  $('cam').srcObject=stream;await $('cam').play();return true}catch(e){status('Kamera ochilmadi, faqat 3D fon bilan davom etamiz');return false}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+let dragging=null;
+cv.addEventListener('pointerdown',e=>{dragging={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-dragging.x,dy=e.clientY-dragging.y;dragging={x:e.clientX,y:e.clientY};const k=.0035/zoom;if(gyro){yawOff+=dx*k/D*.9}else{dYaw-=dx*k*-1;dPit-=dy*k}});
+cv.addEventListener('pointerup',()=>dragging=null);cv.addEventListener('pointercancel',()=>dragging=null);
+
+// ================= DRONLAR =================
+function spawnWave(){
+ wave++;waveBanner=2.4;$('wave').textContent='WAVE '+wave;big('WAVE '+wave,'#ffd23f');
+ const n=Math.min(2+wave,9);drones=[];
+ for(let i=0;i<n;i++){const az=Math.random()*6.283;drones.push({az,dist:11+Math.random()*4,tgt:5+Math.random()*3,h:(Math.random()-.4)*1.8,hp:3,fire:2.5+Math.random()*3,seed:Math.random()*9,hit:0,pos:[0,0,0],yaw:0,spd:.12+Math.random()*.12*(1+wave*.08)})}}
+function droneUpdate(d,dt,t){
+ d.dist+=(d.tgt-d.dist)*Math.min(1,dt*.5);d.az+=Math.sin(t*.4+d.seed)*d.spd*dt+d.spd*dt*.6;d.hit=Math.max(0,d.hit-dt);
+ const z=d.h+Math.sin(t*1.6+d.seed)*.18;d.pos=[Math.sin(d.az)*d.dist,Math.cos(d.az)*d.dist,z];d.yaw=Math.atan2(-d.pos[0],-d.pos[1])+Math.PI;
+ d.fire-=dt;if(d.fire<=0&&d.dist<d.tgt+1.2){d.fire=Math.max(1.6,3.8-wave*.18)+Math.random()*2;const dir=nrm(sub([0,0,0],d.pos));shots_.push({p:add(d.pos,[0,0,0]),v:sc(dir,5.2),life:4})}}
+function xfDrone(d,F){const R=rotZ(d.yaw);return F.map(f=>({v:f.v.map(p=>add(mv(R,p),d.pos)),c:f.c,o:add(mv(R,f.o),d.pos),e:f.e}))}
+function boom(p,col,n=18){for(let i=0;i<n;i++){const v=nrm([Math.random()-.5,Math.random()-.5,Math.random()-.4]);parts.push({p:p.slice(),v:sc(v,1.5+Math.random()*3.2),life:.7+Math.random()*.5,t:0,col})}}
+function raySphere(c,r){const t=dot(c,CAM.f);if(t<.3)return null;const d2=dot(c,c)-t*t;return d2<=r*r?t:null}
+
+// ================= OTISH =================
+function fire(){
+ if(!running||paused||reloading||performance.now()<startAt)return;const now=performance.now();if(now-lastFire<COOLDOWN)return;
+ if(ammo<=0){status('NO AMMO: qayta o‘qlang ↻');beep(200,150,.08,'square',.12);if(reserve>0)reload();return}
+ lastFire=now;ammo--;shotsN++;drawAmmo();recoil=1;flashMuz=.07;beep(1500,180,.2,'sawtooth',.16);vib(25);
+ let tp=null,hitInfo=null;
+ if(mode==='drone'){
+  // dushman o'qlarini urib tushirish
+  let best=null,bt=1e9;
+  for(const d of drones){const t=raySphere(sub(d.pos,[0,0,0]),.42);if(t&&t<bt){bt=t;best={d}}}
+  for(const s of shots_){const t=raySphere(s.p,.32);if(t&&t<bt){bt=t;best={s}}}
+  if(best&&best.d){const d=best.d;d.hp--;d.hit=.15;tp=add(sc(CAM.f,bt),[0,0,0]);hits++;beep(900,1500,.08,'triangle',.25);
+   if(d.hp<=0){boom(d.pos,[255,170,60],26);drones.splice(drones.indexOf(d),1);score+=100;beep(180,40,.45,'square',.3);big('+100','#17e08a');
+    if(!drones.length){setTimeout(()=>{if(running){reserve+=MAG;drawAmmo();status('+1 MAGAZINE');setTimeout(spawnWave,2000)}},900)}}else boom(d.pos,[255,230,120],6)}
+  else if(best&&best.s){shots_.splice(shots_.indexOf(best.s),1);boom(best.s.p,[255,80,80],10);score+=10;hits++;tp=sc(CAM.f,bt)}
+  else tp=sc(CAM.f,14);
+ }else{
+  tp=sc(CAM.f,12);pvpShot();
+ }
+ tracers.push({to:tp,t:.14});updScore();
+ if(ammo<=0&&reserve>0)setTimeout(()=>{if(ammo<=0)reload()},500)}
+function reload(){if(reloading||ammo>=MAG||reserve<=0||!running)return;reloading=true;reloadT=0;status('Qayta o‘qlanyapti...');beep(300,500,.12,'square',.12);setTimeout(()=>{beep(500,300,.1,'square',.14)},900);
+ setTimeout(()=>{const n=Math.min(MAG-ammo,reserve);ammo+=n;reserve-=n;reloading=false;drawAmmo();status('')},1250)}
+function updScore(){$('scoreN').textContent=mode==='drone'?('Ball: '+score):('Aniqlik: '+hits+'/'+shotsN)}
+
+// ================= RENDER =================
+function frame(ts){
+ rafId=requestAnimationFrame(frame);if(!running)return;
+ const dt=Math.min(.05,(ts-lastT)/1000||.016);lastT=ts;if(paused)return;const t=ts/1000;
+ spin+=dt*40;recoil=Math.max(0,recoil-dt*7);reloadT=reloading?Math.min(1,reloadT+dt/1.2):0;
+ updateCam();zoom+=((aiming?1.7:1)-zoom)*Math.min(1,dt*10);
+ if(mode==='drone'){
+  if(performance.now()>=startAt){drones.forEach(d=>droneUpdate(d,dt,t))}
+  for(let i=shots_.length-1;i>=0;i--){const s=shots_[i];s.p=add(s.p,sc(s.v,dt));s.life-=dt;if(len(s.p)<.6){shots_.splice(i,1);hurt(10)}else if(s.life<0)shots_.splice(i,1)}
+ }
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.p=add(p.p,sc(p.v,dt));p.v[2]-=3*dt;if(p.t>p.life)parts.splice(i,1)}
+ for(let i=tracers.length-1;i>=0;i--){tracers[i].t-=dt;if(tracers[i].t<=0)tracers.splice(i,1)}
+ flashMuz=Math.max(0,flashMuz-dt);
+ g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ if(!stream){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#16233f');gr.addColorStop(1,'#07090f');g.fillStyle=gr;g.fillRect(0,0,W,H);drawGrid()}
+ // dronlar
+ if(mode==='drone'){for(const d of drones)emit(xfDrone(d,droneFaces(t,spin,d.hit>0)),LW,XW,FZ());
+  flush();
+  for(const d of drones){const c=toCam(d.pos);if(c[2]>.3){const p=pj(c);const r=Math.max(6,FZ()*.1/c[2]);const gr=g.createRadialGradient(p[0],p[1]-r*.1,0,p[0],p[1],r*3);gr.addColorStop(0,'rgba(255,214,60,.0)');g.fillStyle=gr;
+    if(d.hp<3){const w=FZ()*.55/c[2];g.fillStyle='#0009';g.fillRect(p[0]-w/2,p[1]-FZ()*.5/c[2],w,5);g.fillStyle='#ff4d6d';g.fillRect(p[0]-w/2,p[1]-FZ()*.5/c[2],w*d.hp/3,5)}
+    g.fillStyle='rgba(255,214,60,.9)';g.beginPath();g.arc(...pj(toCam(add(d.pos,mv(rotZ(d.yaw),[0,.31,0])))),Math.max(2,FZ()*.04/c[2]),0,7);g.fill()}
+   else{}
+   arrowTo(c)}
+  for(const s of shots_){const c=toCam(s.p);if(c[2]>.2){const p=pj(c),r=Math.max(4,FZ()*.14/c[2]);const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*2.2);gr.addColorStop(0,'#fff');gr.addColorStop(.35,'#ff3355');gr.addColorStop(1,'rgba(255,40,70,0)');g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],r*2.2,0,7);g.fill()}else arrowTo(c)}
+ }else{drawPvpOverlay()}
+ for(const p of parts){const c=toCam(p.p);if(c[2]>.2){const q=pj(c),a=1-p.t/p.life,r=Math.max(2,FZ()*.09/c[2]*a);g.fillStyle=`rgba(${p.col[0]},${p.col[1]},${p.col[2]},${a})`;g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill()}}
+ // nishon (krest)
+ drawCross();
+ // qurol
+ const sway=[-angVel[0]*1.6,-angVel[1]*1.6];
+ const aimk=zoom>1.05?(zoom-1)/.7:0;
+ const dip=reloading?Math.sin(reloadT*Math.PI)*.18:0;
+ const ox=.17*(1-aimk)+sway[0]*.05,oy=-.14+.095*aimk-dip+sway[1]*.05,oz=.42-.04*aimk-recoil*.05;
+ const gf=gunXf(ox,oy,oz,recoil*.12+dip*1.2,.06*(1-aimk)+sway[0]*.4)(gunF);
+ emit(gf,LC,XG,F0);flush();
+ if(flashMuz>0){const m=gunXf(ox,oy,oz,recoil*.12,.06*(1-aimk))([{v:[[0,.015,.345]],c:[0,0,0],o:[0,0,0]}])[0].v[0];const p=[W/2+F0*m[0]/m[2],H/2-F0*m[1]/m[2]];const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],46);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(120,230,255,.9)');gr.addColorStop(1,'rgba(60,160,255,0)');g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],46,0,7);g.fill()}
+ // lazer iz
+ for(const tr of tracers){const m=gunXf(ox,oy,oz,0,0)([{v:[[0,.015,.345]],c:[0,0,0],o:[0,0,0]}])[0].v[0];const a=[W/2+F0*m[0]/m[2],H/2-F0*m[1]/m[2]];const c=toCam(tr.to);const b=c[2]>.2?pj(c):[W/2,H/2];
+  g.save();g.globalAlpha=Math.min(1,tr.t/.14);g.strokeStyle='#5de8ff';g.lineWidth=4;g.shadowColor='#3ee0ff';g.shadowBlur=18;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore()}
+ // vaqt
+ if(performance.now()<startAt){const n=Math.ceil((startAt-performance.now())/1000);$('timer').textContent='';if(n!==lastCount){lastCount=n;if(n<=3)big(String(n),'#ffd23f')}}
+ else{if(mode==='pvp'){const left=Math.max(0,Math.ceil((matchEnd-Date.now())/1000));$('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0)finishPvp(null)}else{const s=Math.floor((performance.now()-startAt)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}}
+}
+let lastCount=0;
+function drawGrid(){g.save();g.strokeStyle='rgba(80,140,255,.18)';g.lineWidth=1;for(let a=0;a<360;a+=15){const f=[Math.sin(a*D),Math.cos(a*D),0];for(const z of[-1.4]){const c=toCam([f[0]*6,f[1]*6,z]);if(c[2]>.2){const p=pj(c);g.beginPath();g.moveTo(p[0],p[1]);const c2=toCam([f[0]*6,f[1]*6,z+8]);if(c2[2]>.2){const q=pj(c2);g.lineTo(q[0],q[1])}g.stroke()}}}g.restore()}
+function arrowTo(c){
+ const onScr=c[2]>.3&&Math.abs(c[0]/c[2]*FZ())<W/2&&Math.abs(c[1]/c[2]*FZ())<H/2;if(onScr)return;
+ let x=c[0],y=c[1];if(c[2]<0){x=-x;y=-y}const a=Math.atan2(y,x),m=Math.hypot(x,y)||1;
+ const R=Math.min(W,H)/2-34;const px=W/2+Math.cos(a)*R*(W>H?1.6:1),py=H/2-Math.sin(a)*R*(W>H?1:1.4);
+ const cx=Math.max(34,Math.min(W-34,px)),cy=Math.max(60,Math.min(H-60,py));
+ g.save();g.translate(cx,cy);g.rotate(-a);g.fillStyle='#ff3b3b';g.shadowColor='#ff3b3b';g.shadowBlur=12;g.beginPath();g.moveTo(16,0);g.lineTo(-10,-12);g.lineTo(-10,12);g.closePath();g.fill();g.restore()}
+function drawCross(){
+ const cx=W/2,cy=H/2,col=(lock||(mode==='drone'&&drones.some(d=>raySphere(d.pos,.42))))?'#ff2d55':'#7ff0ff',R=aiming?11:20;
+ g.save();g.strokeStyle=col;g.lineWidth=2.5;g.shadowColor=col;g.shadowBlur=10;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+ [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>{g.beginPath();g.moveTo(cx+a*(R+3),cy+b*(R+3));g.lineTo(cx+a*(R+12),cy+b*(R+12));g.stroke()});g.fillStyle=col;g.beginPath();g.arc(cx,cy,2,0,7);g.fill();g.restore()}
+function hurt(n){hp-=n;drawHp();vib([100,50,150]);beep(200,60,.4,'square',.28);const f=$('flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),80);
+ if(mode==='pvp'&&ch)ch.send({type:'broadcast',event:'hp',payload:{id:myId,hp,name:myName}});
+ if(hp<=0){if(mode==='drone')endDrone();else finishPvp(false,'Siz mag‘lub bo‘ldingiz')}}
+
+// ================= TUGMALAR =================
+function bindBtn(id,fn){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()})}
+bindBtn('fire',fire);bindBtn('rel',reload);
+bindBtn('aim',()=>{aiming=!aiming;$('aim').classList.toggle('on',aiming)});
+bindBtn('pause',()=>{if(mode==='pvp')return;paused=!paused;status(paused?'Pauza. Davom etish uchun ❚❚ ni bosing':'')});
+addEventListener('keydown',e=>{if(e.code==='Space')fire();if(e.key==='r')reload();if(e.key==='a')$('aim').dispatchEvent(new PointerEvent('pointerdown'))});
+
+// ================= BOSHLASH / TUGATISH =================
+async function startGame(m){
+ mode=m;show('game');resize();hp=MAXHP;ammo=MAG;reserve=MAG*3;reloading=false;aiming=false;zoom=1;score=0;wave=0;hits=0;shotsN=0;drones=[];shots_=[];parts=[];tracers=[];paused=false;a0=null;yawOff=0;dYaw=0;dPit=0;enHp=MAXHP;
+ $('aim').classList.remove('on');buildCells();drawAmmo();drawHp();status('Kamerani ochyapman...');$('enbar').style.display=m==='pvp'?'block':'none';$('wave').textContent=m==='drone'?'WAVE 1':'1 ga 1';updScore();
+ try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}
+ await askGyro();await openCam();status('');
+ running=true;lastT=performance.now();startAt=performance.now()+(m==='pvp'?Math.max(1500,startTs-Date.now()):3500);lastCount=0;
+ if(m==='drone')setTimeout(()=>{if(running&&!drones.length)spawnWave()},1200);
+ else{matchEnd=startTs+MATCH_SEC*1000;scanI=setInterval(scan,260);$('eHpName');}
+ cancelAnimationFrame(rafId);rafId=requestAnimationFrame(frame);
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(_){}}
+let startTs=0;
+function stopAll(){running=false;clearInterval(scanI);stopCam();cancelAnimationFrame(rafId);try{document.exitFullscreen&&document.fullscreenElement&&document.exitFullscreen()}catch(_){}try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(_){}}
+function endDrone(){if(!running)return;stopAll();let best=0;try{best=+localStorage.getItem('lw_best')||0;if(score>best){best=score;localStorage.setItem('lw_best',best)}}catch(_){}
+ $('eT').textContent='💥 O‘yin tugadi';$('eT').style.color='#ff4d6d';$('eS').textContent=`Wave: ${wave} · Ball: ${score} · Rekord: ${best} · Aniqlik: ${hits}/${shotsN}`;show('end')}
+$('bDrone').onclick=()=>{myName=($('nm').value.trim()||'O‘yinchi').slice(0,14);try{localStorage.setItem('lw_name',myName)}catch(_){}startTs=Date.now();startGame('drone')};
+$('bAgain').onclick=()=>{leaveRoom();show('lobby')};
 try{$('nm').value=localStorage.getItem('lw_name')||''}catch(_){}
+
+// ================= DO'ST BILAN (AI) =================
+function loadScript(urls){return new Promise((res,rej)=>{let i=0;const next=()=>{if(i>=urls.length)return rej(new Error('Skript yuklanmadi'));const s=document.createElement('script');s.src=urls[i++];s.onload=res;s.onerror=()=>{s.remove();next()};document.head.appendChild(s)};next()})}
+function setAiMsg(t){$('aimsg').textContent=t}
+function loadModel(){
+ if(model)return Promise.resolve(model);if(modelP)return modelP;
+ modelP=(async()=>{
+  const t0=Date.now();const tick=setInterval(()=>setAiMsg('AI yuklanyapti... '+Math.round((Date.now()-t0)/1000)+' s'),1000);
+  try{
+   setAiMsg('AI yuklanyapti (1/3)...');
+   if(!window.tf)await loadScript(['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js','https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js','https://fastly.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js']);
+   setAiMsg('AI yuklanyapti (2/3)...');
+   if(!window.cocoSsd)await loadScript(['https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js','https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js']);
+   await tf.ready();setAiMsg('AI yuklanyapti (3/3)...');
+   const m=await Promise.race([cocoSsd.load({base:'lite_mobilenet_v2'}),new Promise((_,r)=>setTimeout(()=>r(new Error('Model fayli 60 soniyada yuklanmadi (internet yoki Google serveri)')),60000))]);
+   model=m;setAiMsg('✅ AI tayyor');return m}
+  catch(e){setAiMsg('❌ AI yuklanmadi: '+(e.message||e));modelP=null;throw e}
+  finally{clearInterval(tick)}})();
+ modelP.catch(()=>{});return modelP}
 function getSb(){if(sb)return sb;if(!window.supabase)throw new Error('Internet yo‘q yoki kutubxona yuklanmadi');sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{realtime:{params:{eventsPerSecond:10}}});return sb}
-const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const newCode=()=>Array.from({length:4},()=>AB[Math.floor(Math.random()*AB.length)]).join('');
+const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newCode=()=>Array.from({length:4},()=>AB[Math.floor(Math.random()*AB.length)]).join('');
 function joinRoom(c,host){
- name();code=c;isHost=host;players={};
- const s=getSb();
+ myName=($('nm').value.trim()||'O‘yinchi').slice(0,14);try{localStorage.setItem('lw_name',myName)}catch(_){}
+ code=c;isHost=host;players={};const s=getSb();
  ch=s.channel('lw_'+code,{config:{broadcast:{self:false},presence:{key:myId}}});
  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();players={};Object.keys(st).forEach(k=>{const p=st[k][st[k].length-1];players[k]={name:p.name,joined:p.joined}});renderWait()});
- ch.on('broadcast',{event:'start'},({payload})=>{if(!running)startMatch(payload.endAt)});
- ch.on('broadcast',{event:'hit'},({payload})=>{if(payload.to===myId&&running)gotHit(payload.from)});
- ch.on('broadcast',{event:'hp'},({payload})=>{if(payload.id!==myId&&running){enHp=payload.hp;enName=payload.name||enName;drawHp();if(enHp<=0)finish(true,'Dushman mag‘lub bo‘ldi')}});
- ch.subscribe(async st=>{
-  if(st==='SUBSCRIBED'){await ch.track({name:myName,joined:Date.now()});show('wait');$('wcode').textContent=code}
-  else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){$('lmsg').textContent='Ulanishda xatolik. Qayta urinib ko‘ring.';show('lobby')}
- });
-}
+ ch.on('broadcast',{event:'start'},({payload})=>{if(!running){startTs=payload.startTs;startGame('pvp')}});
+ ch.on('broadcast',{event:'hit'},({payload})=>{if(payload.to===myId&&running)hurt(DMG)});
+ ch.on('broadcast',{event:'hp'},({payload})=>{if(payload.id!==myId&&running){enHp=payload.hp;if(payload.name)enName=payload.name;enBar();if(enHp<=0)finishPvp(true,'Dushman mag‘lub bo‘ldi')}});
+ ch.subscribe(async st=>{if(st==='SUBSCRIBED'){await ch.track({name:myName,joined:Date.now()});show('wait');$('wcode').textContent=code;loadModel().then(renderWait).catch(()=>{});}
+  else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){$('lmsg').textContent='Ulanishda xatolik. Qayta urinib ko‘ring.';show('lobby')}})}
 function renderWait(){
  const ids=Object.keys(players).sort((a,b)=>players[a].joined-players[b].joined);
  $('plist').innerHTML=ids.map(i=>`<div><span>${i===myId?'🟢':'⚪'} ${players[i].name.replace(/[<>&]/g,'')}</span><span>${i===ids[0]?'host':''}</span></div>`).join('');
- const hostId=ids[0];isHost=hostId===myId;
- $('bStart').disabled=!(isHost&&ids.length===2);
- $('wmsg').textContent=ids.length<2?'Do‘st kirishini kutyapman...':ids.length>2?'Hozircha faqat 1 ga 1 (2 kishi) o‘ynaladi.':(isHost?'Tayyor! Boshlashingiz mumkin.':'Host o‘yinni boshlashini kutyapmiz...');
- const other=ids.find(i=>i!==myId);if(other)enName=players[other].name;
-}
+ isHost=ids[0]===myId;const other=ids.find(i=>i!==myId);if(other)enName=players[other].name;
+ $('bStart').disabled=!(isHost&&ids.length===2&&model);
+ $('wmsg').textContent=ids.length<2?'Do‘st kirishini kutyapman...':ids.length>2?'Hozircha faqat 1 ga 1 o‘ynaladi.':!model?'AI yuklanishini kuting...':(isHost?'Tayyor! Boshlashingiz mumkin.':'Host o‘yinni boshlashini kutyapmiz...')}
 $('bCreate').onclick=()=>{try{joinRoom(newCode(),true)}catch(e){$('lmsg').textContent=e.message}};
 $('bJoin').onclick=()=>{const c=$('cd').value.trim().toUpperCase();if(c.length!==4){$('lmsg').textContent='4 belgili kodni kiriting';return}try{joinRoom(c,false)}catch(e){$('lmsg').textContent=e.message}};
-$('bLeave').onclick=()=>leaveRoom();
-$('bAgain').onclick=()=>{leaveRoom()};
-$('bStart').onclick=async()=>{
- const e=Date.now()+MATCH_SEC*1000+4000;
- await ch.send({type:'broadcast',event:'start',payload:{endAt:e}});startMatch(e)};
-$('bPractice').onclick=()=>{name();practice=true;startMatch(Date.now()+MATCH_SEC*1000+2000)};
-function leaveRoom(){try{if(ch){ch.untrack();getSb().removeChannel(ch)}}catch(_){}ch=null;code=null;practice=false;stopMatch();show('lobby')}
-
-// ---------- match ----------
-async function startMatch(endTs){
- running=true;hp=MAXHP;enHp=MAXHP;hits=0;shots=0;lock=null;endAt=endTs;
- $('mName').textContent=myName;$('eName').textContent=practice?'Nishon':enName;drawHp();
- show('game');status('Kamerani ochyapman...');
- try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-  $('cam').srcObject=stream;await $('cam').play();
- }catch(e){running=false;alert('Kamera ochilmadi: '+(e.message||e)+'\nBrauzerda kamera ruxsatini bering (sayt https bo‘lishi kerak).');leaveRoom();return}
- status('AI yuklanyapti... (birinchi marta 10-20 soniya)');
- try{await loadModel()}catch(e){status('AI yuklanmadi: '+e.message);running=false;return}
- resizeOv();
- timerI=setInterval(tick,250);tick();
- scanI=setInterval(scan,260);
- try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(_){}
- $('hint').textContent=practice?'Mashq: har qanday odamni nishonga oling':'';
-}
-function stopMatch(){running=false;clearInterval(timerI);clearInterval(scanI);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
-function tick(){
- const left=Math.ceil((endAt-Date.now())/1000);
- if(left>MATCH_SEC){const n=left-MATCH_SEC;$('timer').textContent=n;status(n>0?'Tayyor bo‘ling...':'');if(!$('big').classList.contains('on')&&n<=3)big(String(n),'#ffd23f');return}
- if($('status').textContent==='Tayyor bo‘ling...')status('Dushmanni toping va nishonga oling!');$('timer').textContent=Math.floor(Math.max(0,left)/60)+':'+String(Math.max(0,left)%60).padStart(2,'0');
- if(left<=0&&running){finish(null)}
-}
-function drawHp(){
- $('mHp').textContent=Math.max(0,hp);$('eHp').textContent=practice?hits+' ta':Math.max(0,enHp);
- $('me').querySelector('.f').style.width=Math.max(0,hp)/MAXHP*100+'%';
- $('en').querySelector('.f').style.width=(practice?100:Math.max(0,enHp)/MAXHP*100)+'%'}
-function finish(winOverride,why){
- if(!running)return;
- let win=winOverride;
- if(win===null){win=practice?true:(hp>enHp?true:(hp<enHp?false:null))}
- stopMatch();
- if(!practice&&ch){/* so'nggi holatni yuborish */}
- $('eT').textContent=practice?'Mashq tugadi':(win===null?'Durang!':win?'🏆 G‘alaba!':'💥 Mag‘lubiyat');
- $('eT').style.color=win===null?'#ffd23f':win?'#17e08a':'#ff4d6d';
- $('eS').textContent=practice?`Otishlar: ${shots}, nishonga tegdi: ${hits}`:`${why?why+'. ':''}Siz: ${Math.max(0,hp)} HP · ${enName}: ${Math.max(0,enHp)} HP · Aniqlik: ${hits}/${shots}`;
- show('end')}
-
-// ---------- detection ----------
-function resizeOv(){const c=$('ov');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio}
-addEventListener('resize',()=>{if(running)resizeOv()});
-// kamera (object-fit:cover) -> ekran koordinatalari
-function mapBox(b,v){
- const sw=innerWidth,sh=innerHeight,vw=v.videoWidth,vh=v.videoHeight;
- const k=Math.max(sw/vw,sh/vh),ox=(vw*k-sw)/2,oy=(vh*k-sh)/2;
- return {x:b[0]*k-ox,y:b[1]*k-oy,w:b[2]*k,h:b[3]*k}}
-function underCrosshair(preds,v){
- // ekran markazi (ko'rinadigan kadr markazi) = video markazi
- const cx=v.videoWidth/2,cy=v.videoHeight/2;let best=null;
- for(const p of preds){if(p.class!=='person'||p.score<.45)continue;const [x,y,w,h]=p.bbox;const m=.06;
-  if(cx>=x-w*m&&cx<=x+w*(1+m)&&cy>=y-h*m&&cy<=y+h*(1+m)){if(!best||p.score>best.score)best=p}}
- return best}
+$('bLeave').onclick=()=>{leaveRoom();show('lobby')};
+$('bStart').onclick=async()=>{const ts=Date.now()+4000;await ch.send({type:'broadcast',event:'start',payload:{startTs:ts}});startTs=ts;startGame('pvp')};
+function leaveRoom(){stopAll();try{if(ch){ch.untrack();getSb().removeChannel(ch)}}catch(_){}ch=null;code=null;mode=null}
+function enBar(){$('enbar').firstChild.style.width=Math.max(0,enHp)/MAXHP*100+'%'}
 async function scan(){
- if(scanBusy||!running||!model)return;const v=$('cam');if(!v.videoWidth)return;
- scanBusy=true;
- try{const preds=await model.detect(v,6);const pe=preds.filter(p=>p.class==='person'&&p.score>=.45);const u=underCrosshair(preds,v);lock=u?{t:Date.now()}:null;drawOv(pe,u,v)}catch(_){}
+ if(scanBusy||!running||!model)return;const v=$('cam');if(!v.videoWidth)return;scanBusy=true;
+ try{const preds=await model.detect(v,6);peopleBoxes=preds.filter(p=>p.class==='person'&&p.score>=.45);lock=underCrosshair(peopleBoxes,v)?{t:Date.now()}:null}catch(_){}
  scanBusy=false}
-function drawOv(people,u,v){
- const c=$('ov'),g=c.getContext('2d'),d=devicePixelRatio;g.clearRect(0,0,c.width,c.height);g.save();g.scale(d,d);
- people.forEach(p=>{const r=mapBox(p.bbox,v);const on=p===u;g.strokeStyle=on?'#ff2d55':'#3ee0ff88';g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[8,6]);g.strokeRect(r.x,r.y,r.w,r.h)});
- const cx=innerWidth/2,cy=innerHeight/2,col=u?'#ff2d55':'#3ee0ff',R=u?34:28;
- g.setLineDash([]);g.strokeStyle=col;g.lineWidth=3;g.shadowColor=col;g.shadowBlur=14;
- g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
- [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>{g.beginPath();g.moveTo(cx+a*(R-8),cy+b*(R-8));g.lineTo(cx+a*(R+14),cy+b*(R+14));g.stroke()});
- g.fillStyle=col;g.beginPath();g.arc(cx,cy,3,0,7);g.fill();
- if(u){g.font='800 14px system-ui';g.textAlign='center';g.fillText('NISHON',cx,cy-R-22)}
- g.restore()}
-function laser(hit){
- const c=$('ov'),g=c.getContext('2d'),d=devicePixelRatio;g.save();g.scale(d,d);
- const x0=innerWidth-80,y0=innerHeight-90,x1=innerWidth/2,y1=innerHeight/2;
- g.strokeStyle=hit?'#ff2d55':'#3ee0ff';g.lineWidth=7;g.shadowColor=g.strokeStyle;g.shadowBlur=24;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
- if(hit){g.fillStyle='#fff';g.beginPath();g.arc(x1,y1,22,0,7);g.fill()}g.restore()}
-async function fire(){
- if(!running||!model)return;const now=Date.now();if(now-lastFire<COOLDOWN||now<endAt-MATCH_SEC*1000)return;lastFire=now;
- const f=$('fire');f.classList.add('cool');setTimeout(()=>f.classList.remove('cool'),COOLDOWN);
- shots++;sndFire();vib(30);
- let ok=false;
- try{const v=$('cam');const preds=await model.detect(v,6);ok=!!underCrosshair(preds,v)}catch(_){}
- if(!ok&&lock&&Date.now()-lock.t<350)ok=true; // kechikish uchun kichik kechirim
- laser(ok);setTimeout(()=>{},0);
- if(ok){hits++;sndGood();big('TEGDI! 🎯','#17e08a');status(practice?'Nishonga tegdi!':'Tegdi! '+enName+' ga zarba berildi');
-  if(practice)drawHp();else{ch.send({type:'broadcast',event:'hit',payload:{from:myId,to:otherId()}});enHp=Math.max(0,enHp-DMG);drawHp()}
- }else{status('O‘tkazib yubordingiz');}
-}
-function otherId(){return Object.keys(players).find(i=>i!==myId)}
-function gotHit(from){
- hp-=DMG;drawHp();sndHit();vib([120,60,200]);
- const fl=$('flash');fl.classList.add('on');setTimeout(()=>fl.classList.remove('on'),60);
- big('SIZGA TEGDI! 💥','#ff4d6d');status('Sizga zarba tegdi! -'+DMG+' HP');
- ch.send({type:'broadcast',event:'hp',payload:{id:myId,hp,name:myName}});
- if(hp<=0)finish(false,'Siz mag‘lub bo‘ldingiz')}
-$('fire').addEventListener('click',fire);
-$('game').addEventListener('touchstart',e=>{if(e.target.id==='fire')return},{passive:true});
+function underCrosshair(list,v){const cx=v.videoWidth/2,cy=v.videoHeight/2;for(const p of list){const[x,y,w,h]=p.bbox,m=.06;if(cx>=x-w*m&&cx<=x+w*(1+m)&&cy>=y-h*m&&cy<=y+h*(1+m))return p}return null}
+async function pvpShot(){
+ if(!model){status('AI hali tayyor emas');return}
+ let ok=false;try{const v=$('cam');const preds=await model.detect(v,6);ok=!!underCrosshair(preds.filter(p=>p.class==='person'&&p.score>=.45),v)}catch(_){}
+ if(!ok&&lock&&Date.now()-lock.t<350)ok=true;
+ if(ok){hits++;beep(600,1200,.18,'triangle',.3);big('TEGDI! 🎯','#17e08a');status('Tegdi! '+enName+' ga zarba berildi');const o=Object.keys(players).find(i=>i!==myId);ch.send({type:'broadcast',event:'hit',payload:{from:myId,to:o}});enHp=Math.max(0,enHp-DMG);enBar()}
+ else status('O‘tkazib yubordingiz');updScore()}
+function drawPvpOverlay(){const v=$('cam');if(!v.videoWidth)return;const sw=W,sh=H,vw=v.videoWidth,vh=v.videoHeight,k=Math.max(sw/vw,sh/vh),ox=(vw*k-sw)/2,oy=(vh*k-sh)/2;
+ g.save();for(const p of peopleBoxes){const[x,y,w,h]=p.bbox,on=lock&&p===underCrosshair(peopleBoxes,v);g.strokeStyle=on?'#ff2d55':'#3ee0ff88';g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[8,6]);g.strokeRect(x*k-ox,y*k-oy,w*k,h*k)}g.restore()}
+function finishPvp(win,why){
+ if(!running)return;if(win===null)win=hp>enHp?true:(hp<enHp?false:null);stopAll();
+ $('eT').textContent=win===null?'Durang!':win?'🏆 G‘alaba!':'💥 Mag‘lubiyat';$('eT').style.color=win===null?'#ffd23f':win?'#17e08a':'#ff4d6d';
+ $('eS').textContent=`${why?why+'. ':''}Siz: ${Math.max(0,hp)} HP · ${enName}: ${Math.max(0,enHp)} HP · Aniqlik: ${hits}/${shotsN}`;show('end')}
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body></html>
